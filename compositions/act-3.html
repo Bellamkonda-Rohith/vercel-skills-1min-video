@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #f8fafc; color: #0f172a; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    .a3-wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 0.85fr 1.15fr; padding: 90px 130px 140px; align-items: center; gap: 60px; }
+    .a3-kicker { font-size: 30px; font-weight: 900; letter-spacing: 0.16em; color: #2b60ec; margin-bottom: 16px; }
+    .a3-title { font-size: 86px; font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 24px; }
+    .a3-sub { font-size: 34px; font-weight: 600; color: #475569; line-height: 1.4; }
+    .a3-ui { background: #0f172a; color: #f8fafc; border-radius: 28px; padding: 40px; box-shadow: 0 28px 70px rgba(43, 96, 236, 0.18); display: flex; flex-direction: column; gap: 22px; }
+    .a3-cmd { font-family: monospace; font-size: 32px; color: #38bdf8; padding-bottom: 18px; border-bottom: 2px solid #1e293b; }
+    .a3-row { display: flex; justify-content: space-between; align-items: center; padding: 20px 26px; border-radius: 16px; background: #1e293b; font-size: 30px; font-weight: 700; }
+    .a3-count { color: #fde047; font-weight: 900; }
+  </style>
+
+  <div id="root" data-composition-id="act-3" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="a3-wrap" class="a3-wrap">
+      <div>
+        <div class="a3-kicker">02 // SKILLS.SH REGISTRY</div>
+        <div class="a3-title">SEARCH<br />ANY DOMAIN.</div>
+        <div class="a3-sub">Discover community-tested skills ranked by real developer installs.</div>
+      </div>
+      <div id="a3-ui" class="a3-ui">
+        <div class="a3-cmd">$ npx skills find "motion"</div>
+        <div id="a3-r1" class="a3-row"><span>heygen-com/hyperframes</span><span class="a3-count">1.9M installs</span></div>
+        <div id="a3-r2" class="a3-row"><span>vercel-labs/agent-skills</span><span class="a3-count">976K installs</span></div>
+        <div id="a3-r3" class="a3-row"><span>affaan-m/ecc@video-editing</span><span class="a3-count">22.2K installs</span></div>
+        <div id="a3-r4" class="a3-row"><span>iart-ai/kinetic-typography</span><span class="a3-count">8.8K installs</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a3-wrap", { y: 1080 }, { y: 0, duration: 0.34, ease: "power4.out" }, 0)
+      .fromTo("#a3-r1", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.8)
+      .fromTo("#a3-r2", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 1.6)
+      .fromTo("#a3-r3", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 2.4)
+      .fromTo("#a3-r4", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, 3.2)
+      .fromTo("#a3-wrap", { scale: 1, opacity: 1 }, { scale: 1.5, opacity: 0, duration: 0.34, ease: "power4.in", immediateRender: false }, 11.66);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["act-3"] = tl;
+  </script>
+</template>

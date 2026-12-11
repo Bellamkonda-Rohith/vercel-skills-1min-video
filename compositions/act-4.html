@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0a192f; color: #f8fafc; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    .a4-bp {
+      position: absolute; inset: 0;
+      background-color: #0a192f;
+      background-image: linear-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 60px 60px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px; padding: 0 130px 90px;
+    }
+    .a4-kicker { font-size: 30px; font-weight: 900; letter-spacing: 0.18em; color: #ffd700; }
+    .a4-title { font-size: 86px; font-weight: 900; text-align: center; letter-spacing: -0.03em; }
+    .a4-flow { display: flex; align-items: center; gap: 28px; }
+    .a4-node {
+      padding: 28px 42px; border: 3px solid #38bdf8; border-radius: 20px; background: rgba(15, 23, 42, 0.85);
+      font-size: 36px; font-weight: 900; color: #f8fafc;
+    }
+    .a4-arrow { font-size: 44px; font-weight: 900; color: #ffd700; }
+    .a4-curve { width: 1200px; height: 150px; }
+  </style>
+
+  <div id="root" data-composition-id="act-4" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="a4-bp" class="a4-bp">
+      <div class="a4-kicker">03 // INSTALL &amp; EXECUTE</div>
+      <div class="a4-title">npx skills add &lt;repo&gt; -a antigravity</div>
+      <div class="a4-flow">
+        <div id="a4-n1" class="a4-node">FIND</div>
+        <div class="a4-arrow">→</div>
+        <div id="a4-n2" class="a4-node">INSTALL</div>
+        <div class="a4-arrow">→</div>
+        <div id="a4-n3" class="a4-node">READ SKILL.md</div>
+        <div class="a4-arrow">→</div>
+        <div id="a4-n4" class="a4-node" style="border-color: #ffd700; color: #ffd700;">SHIP</div>
+      </div>
+      <svg class="a4-curve" viewBox="0 0 1200 150" fill="none">
+        <path id="a4-path" d="M40 130 C 320 130, 340 20, 600 75 C 860 130, 920 20, 1160 20" stroke="#ffd700" stroke-width="7" stroke-linecap="round" stroke-dasharray="1400" stroke-dashoffset="1400" />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a4-bp", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.36, ease: "power4.out" }, 0)
+      .fromTo("#a4-n1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0.4)
+      .fromTo("#a4-n2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 1.1)
+      .fromTo("#a4-n3", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 1.8)
+      .fromTo("#a4-n4", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "back.out(1.4)" }, 2.5)
+      .fromTo("#a4-path", { strokeDashoffset: 1400 }, { strokeDashoffset: 0, duration: 1.6, ease: "power2.out" }, 2.8)
+      .fromTo("#a4-bp", { x: 0 }, { x: -1920, duration: 0.32, ease: "power4.in", immediateRender: false }, 11.68);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["act-4"] = tl;
+  </script>
+</template>

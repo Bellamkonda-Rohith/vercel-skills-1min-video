@@ -1,0 +1,52 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #f7f3e9; color: #0f172a; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    .a2-wrap { position: absolute; inset: 0; display: grid; grid-template-columns: 0.9fr 1.1fr; padding: 90px 130px 140px; align-items: center; gap: 60px; }
+    .a2-kicker { font-size: 30px; font-weight: 900; letter-spacing: 0.16em; color: #c82333; margin-bottom: 16px; }
+    .a2-title { font-size: 88px; font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; margin-bottom: 24px; }
+    .a2-sub { font-size: 34px; font-weight: 600; color: #475569; line-height: 1.4; }
+    .a2-stack { position: relative; height: 640px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+    .a2-layer {
+      background: #ffffff; border: 4px solid #0f172a; border-radius: 22px; padding: 34px 44px;
+      box-shadow: 12px 14px 0 #0f172a; display: flex; align-items: center; justify-content: space-between;
+    }
+    .a2-lname { font-size: 42px; font-weight: 900; }
+    .a2-ltag { padding: 10px 24px; border-radius: 999px; font-size: 28px; font-weight: 800; }
+  </style>
+
+  <div id="root" data-composition-id="act-2" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="a2-wrap" class="a2-wrap">
+      <div>
+        <div class="a2-kicker">01 // ANATOMY OF A SKILL</div>
+        <div class="a2-title">MODULAR<br />BLUEPRINT.</div>
+        <div class="a2-sub">Every skill bundles instructions, automation scripts, and verified docs into one portable folder.</div>
+      </div>
+      <div class="a2-stack">
+        <div id="a2-l1" class="a2-layer" style="background: #ffc107;">
+          <div class="a2-lname">SKILL.md</div>
+          <div class="a2-ltag" style="background: #0f172a; color: #fff;">Core Rules</div>
+        </div>
+        <div id="a2-l2" class="a2-layer" style="background: #ffffff;">
+          <div class="a2-lname">scripts/</div>
+          <div class="a2-ltag" style="background: #2b60ec; color: #fff;">Automation</div>
+        </div>
+        <div id="a2-l3" class="a2-layer" style="background: #28a745; color: #fff;">
+          <div class="a2-lname">references/</div>
+          <div class="a2-ltag" style="background: #ffffff; color: #0f172a;">Verified Docs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a2-wrap", { x: 1920 }, { x: 0, duration: 0.34, ease: "power4.out" }, 0)
+      .fromTo("#a2-l1", { y: 120, rotation: -3, opacity: 0 }, { y: 0, rotation: -1, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, 1.1)
+      .fromTo("#a2-l2", { y: 120, rotation: 3, opacity: 0 }, { y: 0, rotation: 0.8, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, 2.5)
+      .fromTo("#a2-l3", { y: 120, rotation: -3, opacity: 0 }, { y: 0, rotation: -0.8, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, 3.9)
+      .fromTo("#a2-wrap", { y: 0 }, { y: -1080, duration: 0.32, ease: "power4.in", immediateRender: false }, 9.68);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["act-2"] = tl;
+  </script>
+</template>

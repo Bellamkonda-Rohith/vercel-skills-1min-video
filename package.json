@@ -1,0 +1,10 @@
+{
+  "name": "vercel-skills-1min-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@google/genai": "latest",
+    "gsap": "^3.12.5"
+  }
+}

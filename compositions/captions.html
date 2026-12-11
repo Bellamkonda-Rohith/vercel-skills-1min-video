@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, system-ui, sans-serif; }
+    .cap-wrap { position: absolute; left: 0; right: 0; bottom: 54px; display: flex; justify-content: center; }
+    .cap-pill {
+      position: absolute; bottom: 0; padding: 14px 34px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9); border: 2px solid rgba(43, 96, 236, 0.7);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+      font-size: 34px; font-weight: 800; color: #f8fafc; white-space: nowrap;
+    }
+    .hi { color: #60a5fa; }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div class="cap-wrap">
+      <div id="c1" class="cap-pill">Every AI coding agent starts with a <span class="hi">blank slate.</span></div>
+      <div id="c2" class="cap-pill">That’s why the <span class="hi">Vercel Skills</span> ecosystem exists.</div>
+      <div id="c3" class="cap-pill">Think of a Skill like a <span class="hi">modular blueprint.</span></div>
+      <div id="c4" class="cap-pill">At the core is <span class="hi">SKILL.md</span> — stacked with scripts &amp; docs.</div>
+      <div id="c5" class="cap-pill">Search thousands of tested skills with <span class="hi">npx skills find</span>.</div>
+      <div id="c6" class="cap-pill">React, Next.js, Motion Graphics, Video Editing, and Gemini.</div>
+      <div id="c7" class="cap-pill">Run <span class="hi">npx skills add</span> — straight into your workspace.</div>
+      <div id="c8" class="cap-pill">Your agent follows the exact playbook to ship <span class="hi">production results.</span></div>
+      <div id="c9" class="cap-pill">One CLI. Any agent. <span class="hi">Welcome to skills.sh.</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = [
+      ["#c1", 0.4, 4.2],
+      ["#c2", 4.3, 7.6],
+      ["#c3", 7.8, 11.4],
+      ["#c4", 11.5, 16.8],
+      ["#c5", 17.0, 22.8],
+      ["#c6", 23.0, 28.8],
+      ["#c7", 29.0, 35.5],
+      ["#c8", 35.7, 44.5],
+      ["#c9", 44.7, 57.5]
+    ];
+    for (const [sel, s, e] of cues) {
+      tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, s)
+        .fromTo(sel, { opacity: 1, y: 0 }, { opacity: 0, y: -10, duration: 0.12, ease: "power2.in", immediateRender: false }, e - 0.12);
+    }
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

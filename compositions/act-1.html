@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #f8fafc; color: #0f172a; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    .a1-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; }
+    .a1-ribbon { position: absolute; inset: 0; background: #2b60ec; z-index: 2; }
+    .a1-title { font-size: 112px; font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; text-align: center; }
+    .a1-blue { color: #2b60ec; }
+    .a1-box {
+      width: 980px; background: #ffffff; border: 3px solid #cbd5e1; border-radius: 24px;
+      padding: 36px 44px; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+      display: flex; align-items: center; justify-content: space-between; font-size: 34px; font-weight: 700; color: #64748b;
+    }
+    .a1-badge { padding: 12px 26px; border-radius: 999px; background: #2b60ec; color: #ffffff; font-size: 28px; font-weight: 800; }
+    .a1-cursors { display: flex; gap: 24px; }
+    .a1-cur { padding: 12px 26px; border-radius: 14px; font-size: 28px; font-weight: 800; border: 2px solid #0f172a; background: #ffffff; box-shadow: 6px 6px 0 #0f172a; }
+  </style>
+
+  <div id="root" data-composition-id="act-1" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="a1-ribbon" class="a1-ribbon"></div>
+    <div id="a1-wrap" class="a1-wrap">
+      <div id="a1-t1" class="a1-title">BLANK AGENT<br /><span class="a1-blue">→ DOMAIN EXPERT.</span></div>
+      <div id="a1-box" class="a1-box">
+        <span>npx skills add &lt;owner/repo&gt;</span>
+        <span class="a1-badge">SKILLS.SH</span>
+      </div>
+      <div class="a1-cursors">
+        <div id="a1-c1" class="a1-cur">Cursor</div>
+        <div id="a1-c2" class="a1-cur" style="background: #fde047;">Claude Code</div>
+        <div id="a1-c3" class="a1-cur" style="background: #2b60ec; color: #fff;">Antigravity</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a1-ribbon", { clipPath: "inset(0 0 0 0)" }, { clipPath: "inset(0 0 0 100%)", duration: 0.45, ease: "power4.inOut" }, 0)
+      .fromTo("#a1-t1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power4.out" }, 0.25)
+      .fromTo("#a1-box", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(1.4)" }, 0.75)
+      .fromTo("#a1-c1", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 1.6)
+      .fromTo("#a1-c2", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 1.8)
+      .fromTo("#a1-c3", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.24, ease: "power3.out" }, 2.0)
+      .fromTo("#a1-wrap", { x: 0 }, { x: -1920, duration: 0.32, ease: "power4.in", immediateRender: false }, 6.68);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["act-1"] = tl;
+  </script>
+</template>

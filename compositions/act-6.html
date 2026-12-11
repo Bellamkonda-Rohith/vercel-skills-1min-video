@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #2b60ec; color: #ffffff; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    .a6-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 28px; padding: 0 120px 60px; }
+    .a6-kicker { font-size: 32px; font-weight: 800; letter-spacing: 0.22em; color: #fde047; }
+    .a6-title { font-size: 120px; font-weight: 900; line-height: 0.98; letter-spacing: -0.04em; }
+    .a6-pill { padding: 20px 54px; border-radius: 999px; background: #0f172a; color: #ffffff; font-size: 40px; font-weight: 900; }
+  </style>
+
+  <div id="root" data-composition-id="act-6" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="a6-wrap" class="a6-wrap">
+      <div class="a6-kicker">VERCEL AGENT SKILLS</div>
+      <div id="a6-title" class="a6-title">ONE CLI.<br />ANY AGENT.</div>
+      <div id="a6-pill" class="a6-pill">skills.sh</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#a6-wrap", { y: 1080 }, { y: 0, duration: 0.34, ease: "power4.out" }, 0)
+      .fromTo("#a6-title", { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "power4.out" }, 0.35)
+      .fromTo("#a6-pill", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "back.out(1.4)" }, 0.95);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["act-6"] = tl;
+  </script>
+</template>

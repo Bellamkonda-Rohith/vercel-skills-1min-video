@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0f172a; color: #f8fafc; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+    .a5-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; padding-bottom: 60px; }
+    .a5-canvas { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    .a5-kicker { position: relative; font-size: 30px; font-weight: 900; letter-spacing: 0.2em; color: #38bdf8; }
+    .a5-title { position: relative; font-size: 112px; font-weight: 900; text-align: center; letter-spacing: -0.04em; text-shadow: 0 10px 36px rgba(0, 0, 0, 0.8); }
+    .a5-pills { position: relative; display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; }
+    .a5-pill { padding: 14px 32px; border-radius: 999px; background: rgba(30, 41, 59, 0.88); border: 2px solid #38bdf8; font-size: 30px; font-weight: 800; }
+  </style>
+
+  <div id="root" data-composition-id="act-5" data-motion-blur="on" data-width="1920" data-height="1080">
+    <div id="a5-wrap" class="a5-wrap">
+      <canvas id="a5-canvas" class="a5-canvas" width="1920" height="1080"></canvas>
+      <div class="a5-kicker">04 // ECOSYSTEM SCALE</div>
+      <div id="a5-title" class="a5-title">100+ FRAMEWORKS.<br />ONE STANDARD.</div>
+      <div class="a5-pills">
+        <div id="a5-p1" class="a5-pill">React &amp; Next.js</div>
+        <div id="a5-p2" class="a5-pill">Motion Graphics</div>
+        <div id="a5-p3" class="a5-pill">Gemini API</div>
+        <div id="a5-p4" class="a5-pill">Supabase</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("a5-canvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawCloud(t) {
+      ctx.clearRect(0, 0, 1920, 1080);
+      const cx = 960, cy = 540, R = 360;
+      for (let i = 0; i < 160; i++) {
+        const lat = Math.acos(1 - 2 * ((i + 0.5) / 160));
+        const lon = Math.PI * (1 + Math.sqrt(5)) * i + t * 0.45;
+        const x = cx + R * Math.sin(lat) * Math.cos(lon);
+        const y = cy + R * Math.cos(lat);
+        const z = Math.sin(lat) * Math.sin(lon);
+        const alpha = 0.15 + (z + 1) * 0.35;
+        ctx.fillStyle = i % 3 === 0 ? `rgba(250,204,21,${alpha.toFixed(2)})` : `rgba(56,189,248,${alpha.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 3 + (z + 1) * 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    const tl = gsap.timeline({ paused: true, onUpdate() { drawCloud(this.time()); } });
+    tl.fromTo("#a5-wrap", { x: 1920 }, { x: 0, duration: 0.34, ease: "power4.out" }, 0)
+      .fromTo("#a5-p1", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0.6)
+      .fromTo("#a5-p2", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0.8)
+      .fromTo("#a5-p3", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 1.0)
+      .fromTo("#a5-p4", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 1.2)
+      .fromTo("#a5-wrap", { y: 0 }, { y: -1080, duration: 0.32, ease: "power4.in", immediateRender: false }, 10.68);
+
+    drawCloud(0);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["act-5"] = tl;
+  </script>
+</template>
